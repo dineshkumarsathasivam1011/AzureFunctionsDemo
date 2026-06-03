@@ -13,11 +13,17 @@ namespace GitHubMonitorApp
         {
             _logger = loggerFactory.CreateLogger<GitHubMonitor>();
         }
-
+        /// <summary>
+        /// This is azure demo function.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [Function("GitHubMonitor")]
         public HttpResponseData Run([HttpTrigger(AuthorizationLevel.Function, "get", "post")] HttpRequestData req)
         {
-            _logger.LogInformation("C# HTTP trigger function processed a request.");
+            _logger.LogInformation("Our GitHub Monitor processed an action");
+
+            string name = req.Query["name"];
 
             var response = req.CreateResponse(HttpStatusCode.OK);
             response.Headers.Add("Content-Type", "text/plain; charset=utf-8");
@@ -26,5 +32,7 @@ namespace GitHubMonitorApp
 
             return response;
         }
+
+        //After successful function got triggered,  copy the details from the monitord into here then edit --> paste special --> json as classes and add the rootobect class newly added for the deserialzation.this model will provide more details add to your dashboard. 
     }
 }
